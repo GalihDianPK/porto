@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galih Dian — Computer Engineering, IoT &amp; Leadership</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div id="top">
+    <div id="logo">Galih Dian<br>Permana Kusuma.</div>
+    <div id="search">
+      <label id="sbox">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="1.6"><circle cx="7" cy="7" r="5.2"/><path d="m11 11 3.6 3.6"/></svg>
+        <input id="q" placeholder="Search projects, experience, or events..." autocomplete="off" spellcheck="false"><kbd>/</kbd>
+      </label>
+      <div id="res"></div>
+    </div>
+  </div>
+
+  <div id="meta"><b>Depok / Bogor, ID</b><br>Available for Projects &amp; Collaboration</div>
+  <button id="shelfBtn"><span class="t">Get in Touch</span></button>
+  <div id="shelfDrop">
+    <h4>Get in Touch</h4>
+    <div class="contact-links">
+      <a href="https://github.com/GalihDianPK" target="_blank" rel="noopener noreferrer">GitHub — @GalihDianPK</a>
+      <a href="https://www.linkedin.com/in/galih-dian/" target="_blank" rel="noopener noreferrer">LinkedIn — Galih Dian</a>
+    </div>
+  </div>
+
+  <div id="hero">
+    <h1><span class="ln"><span>Building Smart <span id="mini" title="Shuffle the showcase"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> Hardware</span></span><span class="ln"><span>&amp; Intelligent Systems.</span></span></h1>
+    <p id="sub">Computer Engineering student at Gunadarma University — bridging hardware, software, and event leadership.</p>
+    <button id="cta"><span id="ctaT">View Collections</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+    <div id="chips"></div>
+  </div>
+
+  <div id="panel">
+    <div class="panel-inner">
+      <div id="pProgress"><span></span></div>
+      <div id="pCat">Branding</div>
+      <div id="pT">Rules of Marks</div>
+      <div id="pA">by Juno Okafor</div>
+      <div id="pM"><div><b id="pPg">212</b>pages</div><div><b id="pYr">2024</b>edition</div><div><b id="pRt">4.8</b>curator score</div></div>
+      <div id="pN"></div>
+      <div id="pContent"></div>
+      <div id="pB"><button class="pb dark" id="pRead">Read sample</button><button class="pb" id="pSave">Add to shelf</button></div>
+    </div>
+  </div>
+
+  <button id="close" aria-label="Close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+  <div id="nav">
+    <button id="prev" aria-label="Previous"><svg viewBox="0 0 14 14" fill="none" stroke="#141414" stroke-width="1.7"><path d="M12 7H2m4-4L2 7l4 4"/></svg></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 14 14" fill="none" stroke="#141414" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+  </div>
+
+  <div id="hint"><span><b>Drag</b> to throw</span><span><b>Scroll</b> to spin</span><span><b>Click</b> to open</span></div>
+  <div id="layoutBtns"><button data-l="orbit" class="on">Orbit</button><button data-l="grid">Grid</button></div>
+  <div id="tip"></div>
+  <div id="toast"></div>
+  <div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 12l-7 1.6L9 20.5z" fill="#141414" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/shelf.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

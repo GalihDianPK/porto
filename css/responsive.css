@@ -1,0 +1,84 @@
+@media (max-width: 760px) {
+  #meta,
+  #hint {
+    display: none;
+  }
+
+  #top {
+    padding-top: 18px;
+  }
+
+  #logo {
+    font-size: 21px;
+  }
+
+  #search {
+    margin-top: 14px;
+  }
+
+  #shelfBtn {
+    right: 14px;
+    top: 16px;
+    padding: 0 6px 0 12px;
+    height: 34px;
+    font-size: 12.5px;
+  }
+
+  #shelfDrop {
+    right: 14px;
+    top: 58px;
+  }
+
+  h1 {
+    font-size: 10.2vw;
+  }
+
+  #sub {
+    margin: 14px auto 18px;
+    font-size: 14px;
+    max-width: 30ch;
+  }
+
+  #chips {
+    gap: 6px;
+  }
+
+  .chip {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  #panel {
+    inset: 0;
+    width: 100%;
+    max-height: none;
+    padding: 120px 6vw 100px;
+    transform: none;
+  }
+
+  #pT {
+    font-size: 9.5vw;
+    margin: 6px 0;
+  }
+
+  #pM {
+    margin: 14px auto;
+    padding: 10px 0;
+  }
+
+  #pB {
+    margin-top: 18px;
+  }
+
+  #layoutBtns {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 16px;
+  }
+
+  body.grid #hero {
+    top: 122px;
+    transform: translate(-50%, 0) scale(.70);
+  }
+}

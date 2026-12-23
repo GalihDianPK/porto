@@ -1,0 +1,226 @@
+/* ---------- stage + books ---------- */
+#stage {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective: 1900px;
+  perspective-origin: 50% 50%;
+  z-index: 2;
+  touch-action: none;
+}
+
+.shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 6px;
+  background: rgba(58, 44, 28, .34);
+  filter: blur(16px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.book {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+}
+
+.book.drag {
+  cursor: grabbing;
+}
+
+.b3d {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  backface-visibility: hidden;
+}
+
+.front {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--d) / 2)) rotateY(calc(var(--open, 0) * -158deg));
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  border-radius: 2px 5px 5px 2px;
+}
+
+.front .cv {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--bg);
+  backface-visibility: hidden;
+}
+
+.front .cv img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.front .cv::before {
+  content: "";
+  position: absolute;
+  left: 3.2%;
+  top: 0;
+  bottom: 0;
+  width: 1.6%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .18), rgba(255, 255, 255, .22), rgba(0, 0, 0, .05));
+  z-index: 2;
+}
+
+.front .cv::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .34) 48%, rgba(255, 255, 255, .06) 54%, transparent 62%);
+  transform: translateX(var(--gx, 0%));
+  mix-blend-mode: soft-light;
+}
+
+.front .inside {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background: var(--end);
+  box-shadow: inset -12px 0 22px rgba(0, 0, 0, .12);
+}
+
+.page1 {
+  width: calc(var(--w) * .965);
+  height: calc(var(--h) * .965);
+  margin: calc(var(--h) * -.4825) 0 0 calc(var(--w) * -.49);
+  transform: translateZ(calc(var(--d) / 2 - 1.5px));
+  background: #fbf8f1;
+  border-radius: 1px 3px 3px 1px;
+  box-shadow: inset 14px 0 18px -12px rgba(0, 0, 0, .25);
+  padding: 11% 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  overflow: hidden;
+}
+
+.page1 small {
+  font-size: calc(var(--w) * .045);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.page1 b {
+  font-family: "Inter Tight";
+  font-size: calc(var(--w) * .1);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+
+.page1 p {
+  font-size: calc(var(--w) * .052);
+  line-height: 1.5;
+  color: #4a4740;
+}
+
+.page1 i {
+  margin-top: auto;
+  font-style: normal;
+  font-size: calc(var(--w) * .042);
+  color: var(--mute);
+}
+
+.back {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: var(--sp);
+  border-radius: 5px 2px 2px 5px;
+}
+
+.spine {
+  width: var(--d);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(255, 255, 255, .12) 40%, rgba(0, 0, 0, .2)), var(--sp);
+  border-radius: 3px;
+}
+
+.edge {
+  width: var(--d);
+  height: calc(var(--h) - 6px);
+  margin: calc(var(--h) / -2 + 3px) 0 0 calc(var(--d) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
+  background: repeating-linear-gradient(90deg, #f6f1e4 0 1px, #e2dbca 1px 2px);
+}
+
+.top,
+.bot {
+  width: calc(var(--w) - 5px);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2 + 1px);
+  background: repeating-linear-gradient(0deg, #f6f1e4 0 1px, #e2dbca 1px 2px);
+}
+
+.top {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 3px));
+}
+
+.bot {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 3px));
+}
+
+/* Transparent / cutout object mode (no book box background) */
+.book.nobg .back,
+.book.nobg .spine,
+.book.nobg .edge,
+.book.nobg .top,
+.book.nobg .bot,
+.book.nobg .page1,
+.book.nobg .front .inside,
+.book.nobg .front .cv::before,
+.book.nobg .front .cv::after {
+  display: none;
+}
+
+.book.nobg .front {
+  transform: translateZ(0);
+}
+
+.book.nobg .front .cv {
+  background: transparent;
+  overflow: visible;
+}
+
+.book.nobg .front .cv img {
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(20, 28, 38, .26));
+  transition: filter .4s var(--out);
+}
+
+body.focus .book.nobg .front .cv img {
+  filter: drop-shadow(0 28px 42px rgba(20, 28, 38, .32));
+}
