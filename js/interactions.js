@@ -857,7 +857,7 @@ function openBook(b) {
            <span class="pam-icon" aria-hidden="true">🔊</span>
            <span class="pam-label">Sound On</span>
          </button>
-         <input id="pAudioVol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume control" title="Volume">
+         <input id="pAudioVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume control" title="Volume">
        </div>`
     : '';
 
@@ -883,7 +883,7 @@ function openBook(b) {
     });
   };
   if (bgm && muteBtn) {
-    const initVol = typeof b.audioVol === 'number' ? b.audioVol : 0.5;
+    const initVol = typeof b.audioVol === 'number' ? b.audioVol : 1;
     const syncMuteUi = () => {
       if (myToken !== activeBookToken) return;
       const muted = bgm.muted || bgm.paused || bgm.volume === 0;
@@ -924,7 +924,7 @@ function openBook(b) {
       if (myToken !== activeBookToken) return;
       if (bgm.paused) {
         bgm.muted = false;
-        if (bgm.volume === 0) bgm.volume = 0.5;
+        if (bgm.volume === 0) bgm.volume = 1;
         bgm.play().then(() => {
           if (myToken !== activeBookToken) {
             if (!bgm.dataset.fadingOut) killMedia(bgm);
@@ -934,7 +934,7 @@ function openBook(b) {
         }).catch(() => {});
       } else {
         bgm.muted = !bgm.muted;
-        if (!bgm.muted && bgm.volume === 0) bgm.volume = 0.5;
+        if (!bgm.muted && bgm.volume === 0) bgm.volume = 1;
         applyVideoVolume(bgm.volume, bgm.muted);
         syncMuteUi();
       }
@@ -956,7 +956,7 @@ function openBook(b) {
     }
   } else if (hasUnmutedVid && muteBtn) {
     let vidMuted = false;
-    let vidVol = 0.5;
+    let vidVol = 1;
     applyVideoVolume(vidVol, false);
     const syncVidMute = () => {
       if (myToken !== activeBookToken) return;
@@ -970,7 +970,7 @@ function openBook(b) {
     muteBtn.addEventListener('click', () => {
       if (myToken !== activeBookToken) return;
       vidMuted = !vidMuted;
-      if (!vidMuted && vidVol === 0) vidVol = 0.5;
+      if (!vidMuted && vidVol === 0) vidVol = 1;
       syncVidMute();
     });
     if (volSlider) {
@@ -1206,7 +1206,7 @@ function initInteractions() {
   const aboutBgm = $('#aboutBgm');
   const aboutMuteBtn = $('#aboutAudioMute');
   const aboutVolSlider = $('#aboutAudioVol');
-  let aboutVol = 0.45;
+  let aboutVol = 1;
   let aboutMuted = false;
   let aboutFadeRaf = null;
   let aboutFadeTimer = null;
@@ -1225,7 +1225,7 @@ function initInteractions() {
       if (!document.body.classList.contains('about-open')) return;
       if (aboutBgm.paused) {
         aboutMuted = false;
-        if (aboutVol === 0) aboutVol = 0.45;
+        if (aboutVol === 0) aboutVol = 1;
         aboutBgm.volume = aboutVol;
         aboutBgm.muted = false;
         aboutBgm.play().then(() => {
@@ -1237,7 +1237,7 @@ function initInteractions() {
         }).catch(() => {});
       } else {
         aboutMuted = !aboutMuted;
-        if (!aboutMuted && aboutVol === 0) aboutVol = 0.45;
+        if (!aboutMuted && aboutVol === 0) aboutVol = 1;
         aboutBgm.volume = aboutVol;
         aboutBgm.muted = aboutMuted;
         syncAboutAudioUi();

@@ -215,7 +215,7 @@ while True:
     nobg: true,
     ratio: 1,
     audio: 'image/codingcamp/JVKE - golden hour (instrumental).mp3',
-    audioVol: 0.2,
+    audioVol: 1,
     tags: ['carevo', 'pathfinder', 'ai', 'dicoding', 'dbs', 'coding camp', 'capstone'],
     stats: [
       { val: '90 (A)', label: 'skor capstone' },
