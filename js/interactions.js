@@ -647,6 +647,10 @@ function killMedia(m) {
     cancelAnimationFrame(m._fadeRaf);
     m._fadeRaf = null;
   }
+  if (m._fadeTimer) {
+    clearTimeout(m._fadeTimer);
+    m._fadeTimer = null;
+  }
   activeFadingEls.delete(m);
   m.dataset.fadingOut = 'killed';
   try {
@@ -693,17 +697,20 @@ function fadeOutMediaEl(m, duration = 600, detach = false) {
     document.body.appendChild(m);
     if (m.paused) m.play().catch(() => {});
   }
-  const step = now => {
+  const step = () => {
     if (m.dataset.fadingOut === 'killed') return;
-    const t = Math.min(1, (now - startT) / duration);
+    const t = Math.max(0, Math.min(1, (performance.now() - startT) / duration));
     // Smooth ease-out volume curve feels more natural to the human ear
-    m.volume = Math.max(0, startVol * (1 - t) * (1 - t));
+    try {
+      m.volume = Math.max(0, Math.min(1, startVol * (1 - t) * (1 - t)));
+    } catch (_) {}
     if (t < 1 && m.isConnected) {
       m._fadeRaf = requestAnimationFrame(step);
     } else {
       killMedia(m);
     }
   };
+  m._fadeTimer = setTimeout(() => killMedia(m), duration + 80);
   m._fadeRaf = requestAnimationFrame(step);
 }
 
@@ -854,7 +861,7 @@ function openBook(b) {
        </div>`
     : '';
 
-  fadeOutPanelMedia(true, 600);
+  fadeOutPanelMedia(true, 220);
   const myToken = ++activeBookToken;
   pContent.innerHTML = ribbonStageHtml + cols3Html + (b.content || '') + ribbonStripHtml + audioHtml;
   pContent.classList.add('on');
@@ -1202,6 +1209,7 @@ function initInteractions() {
   let aboutVol = 0.45;
   let aboutMuted = false;
   let aboutFadeRaf = null;
+  let aboutFadeTimer = null;
 
   const syncAboutAudioUi = () => {
     if (!aboutMuteBtn || !aboutBgm) return;
@@ -1214,12 +1222,19 @@ function initInteractions() {
 
   if (aboutBgm && aboutMuteBtn) {
     aboutMuteBtn.addEventListener('click', () => {
+      if (!document.body.classList.contains('about-open')) return;
       if (aboutBgm.paused) {
         aboutMuted = false;
         if (aboutVol === 0) aboutVol = 0.45;
         aboutBgm.volume = aboutVol;
         aboutBgm.muted = false;
-        aboutBgm.play().then(syncAboutAudioUi).catch(() => {});
+        aboutBgm.play().then(() => {
+          if (!document.body.classList.contains('about-open')) {
+            aboutBgm.pause();
+            return;
+          }
+          syncAboutAudioUi();
+        }).catch(() => {});
       } else {
         aboutMuted = !aboutMuted;
         if (!aboutMuted && aboutVol === 0) aboutVol = 0.45;
@@ -1230,11 +1245,16 @@ function initInteractions() {
     });
     if (aboutVolSlider) {
       aboutVolSlider.addEventListener('input', () => {
+        if (!document.body.classList.contains('about-open')) return;
         aboutVol = parseFloat(aboutVolSlider.value);
         aboutMuted = aboutVol === 0;
         aboutBgm.volume = aboutVol;
         aboutBgm.muted = aboutMuted;
-        if (aboutVol > 0 && aboutBgm.paused) aboutBgm.play().catch(() => {});
+        if (aboutVol > 0 && aboutBgm.paused) {
+          aboutBgm.play().then(() => {
+            if (!document.body.classList.contains('about-open')) aboutBgm.pause();
+          }).catch(() => {});
+        }
         syncAboutAudioUi();
       });
     }
@@ -1247,6 +1267,10 @@ function initInteractions() {
       cancelAnimationFrame(aboutFadeRaf);
       aboutFadeRaf = null;
     }
+    if (aboutFadeTimer) {
+      clearTimeout(aboutFadeTimer);
+      aboutFadeTimer = null;
+    }
     if (aboutBgm.paused || aboutBgm.muted || aboutBgm.volume <= 0) {
       aboutBgm.pause();
       aboutBgm.volume = aboutVol;
@@ -1256,18 +1280,32 @@ function initInteractions() {
     const startVol = aboutBgm.volume;
     const startTime = performance.now();
     const duration = 650;
-    const stepFade = now => {
+    const finishFade = () => {
+      if (aboutFadeRaf) {
+        cancelAnimationFrame(aboutFadeRaf);
+        aboutFadeRaf = null;
+      }
+      if (aboutFadeTimer) {
+        clearTimeout(aboutFadeTimer);
+        aboutFadeTimer = null;
+      }
+      if (myToken !== aboutToken || document.body.classList.contains('about-open')) return;
+      aboutBgm.pause();
+      aboutBgm.volume = aboutVol;
+    };
+    const stepFade = () => {
       if (myToken !== aboutToken) return;
-      const t = Math.min(1, (now - startTime) / duration);
-      aboutBgm.volume = Math.max(0, startVol * (1 - t) * (1 - t));
+      const t = Math.max(0, Math.min(1, (performance.now() - startTime) / duration));
+      try {
+        aboutBgm.volume = Math.max(0, Math.min(1, startVol * (1 - t) * (1 - t)));
+      } catch (_) {}
       if (t < 1 && !document.body.classList.contains('about-open')) {
         aboutFadeRaf = requestAnimationFrame(stepFade);
       } else {
-        aboutBgm.pause();
-        aboutBgm.volume = aboutVol;
-        aboutFadeRaf = null;
+        finishFade();
       }
     };
+    aboutFadeTimer = setTimeout(finishFade, duration + 100);
     aboutFadeRaf = requestAnimationFrame(stepFade);
   };
 
@@ -1286,6 +1324,10 @@ function initInteractions() {
       if (aboutFadeRaf) {
         cancelAnimationFrame(aboutFadeRaf);
         aboutFadeRaf = null;
+      }
+      if (aboutFadeTimer) {
+        clearTimeout(aboutFadeTimer);
+        aboutFadeTimer = null;
       }
       if (aboutBgm) {
         aboutBgm.volume = aboutVol;
