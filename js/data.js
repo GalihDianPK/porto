@@ -17,19 +17,19 @@ const BOOKS = [
       { val: 'Jun 2025–Now', label: 'periode aktif' },
       { val: 'PSMURO', label: 'laboratorium' }
     ],
-    audio: 'image/ugmuro/@coldplay - A Sky Full Of Stars (Lyrics).mp3',
+    audio: 'image/UGMURO/@coldplay - A Sky Full Of Stars (Lyrics).mp3',
     summaryCols: [
       { label: '01 · PERAN', title: 'Ketua Praktikum &amp; Asisten Lab', desc: 'Pusat Studi Multimedia &amp; Robotika (Jun 2025 – Sekarang)' },
       { label: '02 · TANGGUNG JAWAB', title: 'Pelaksanaan hingga Pendataan', desc: 'Koordinasi asisten, jadwal, konsultasi, &amp; evaluasi akhir' },
       { label: '03 · PROYEK &amp; ACARA', title: 'IoT, Monitoring Web &amp; ESC 2026', desc: 'Smart Greenhouse ESP32, Absensi RFID, MC &amp; Logistik' }
     ],
     photos: [
-      { src: 'image/ugmuro/seminar-k3l.jpg', caption: 'Seminar K3L Universitas Gunadarma', pos: 'center 70%' },
-      { src: 'image/ugmuro/praktikum-lab.jpg', caption: 'Pelaksanaan Praktikum di Lab', pos: 'center 58%', ribbonSrc: 'image/ugmuro/vidiomuro.mp4', ribbonMuted: false, ribbonOnceAudio: true },
-      { src: 'image/ugmuro/pendampingan-lab.jpg', caption: 'Pendampingan &amp; Konsultasi Praktikan', pos: 'center 45%' },
-      { src: 'image/ugmuro/briefing-lab.jpg', caption: 'Briefing Praktikum Lab Robotika', pos: 'center 62%' },
-      { src: 'image/ugmuro/arena-robotika.jpg', caption: 'Arena &amp; Kit Robotika PSMURO', pos: '15% 60%' },
-      { src: 'image/ugmuro/tim-auditorium.jpg', caption: 'Tim Asisten PSMURO di Auditorium', pos: 'center 76%' }
+      { src: 'image/UGMURO/seminar-k3l.jpg', caption: 'Seminar K3L Universitas Gunadarma', pos: 'center 70%' },
+      { src: 'image/UGMURO/praktikum-lab.jpg', caption: 'Pelaksanaan Praktikum di Lab', pos: 'center 58%', ribbonSrc: 'image/UGMURO/vidiomuro.mp4', ribbonMuted: false, ribbonOnceAudio: true },
+      { src: 'image/UGMURO/pendampingan-lab.jpg', caption: 'Pendampingan &amp; Konsultasi Praktikan', pos: 'center 45%' },
+      { src: 'image/UGMURO/briefing-lab.jpg', caption: 'Briefing Praktikum Lab Robotika', pos: 'center 62%' },
+      { src: 'image/UGMURO/arena-robotika.jpg', caption: 'Arena &amp; Kit Robotika PSMURO', pos: '15% 60%' },
+      { src: 'image/UGMURO/tim-auditorium.jpg', caption: 'Tim Asisten PSMURO di Auditorium', pos: 'center 76%' }
     ],
     content: `
       <div class="pc-sec">
@@ -190,11 +190,11 @@ while True:
       { label: '03 · HIGHLIGHT', title: '4 Inisiatif Utama', desc: 'Duta Anti Perundungan, Duta Literasi, Adiwiyata, dan Program Bank Sampah.' }
     ],
     photos: [
-      { src: 'image/osmansa/SPOTIFY.mp4', type: 'video', caption: 'Spotify OSMANSA' },
-      { src: 'image/osmansa/WhatsApp Image 2024-10-30 at 23.32.11_dc5254a6.jpg', caption: 'Ketua OSIS SMANSA' },
-      { src: "image/osmansa/STRANISTA'24.mp4", type: 'video', caption: "Stranista '24", muted: true },
-      { src: 'image/osmansa/SANLAT 2023_2.mp4', type: 'video', caption: 'Sanlat 2023', muted: true },
-      { src: 'image/osmansa/GRADUATION  SMA 1.mp4', type: 'video', caption: 'Graduation SMA 1', muted: true }
+      { src: 'image/OSMANSA/SPOTIFY.mp4', type: 'video', caption: 'Spotify OSMANSA' },
+      { src: 'image/OSMANSA/WhatsApp Image 2024-10-30 at 23.32.11_dc5254a6.jpg', caption: 'Ketua OSIS SMANSA' },
+      { src: "image/OSMANSA/STRANISTA'24.mp4", type: 'video', caption: "Stranista '24", muted: true },
+      { src: 'image/OSMANSA/SANLAT 2023_2.mp4', type: 'video', caption: 'Sanlat 2023', muted: true },
+      { src: 'image/OSMANSA/GRADUATION  SMA 1.mp4', type: 'video', caption: 'Graduation SMA 1', muted: true }
     ],
     content: `
       <div class="pc-sec">
