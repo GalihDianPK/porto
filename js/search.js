@@ -15,14 +15,16 @@ function initSearch() {
   const q = $('#q');
   let sel = 0;
 
+  const searchVisible = b => b.id !== 'image/Gemini_BKU.png' && b.id !== 'image/Gemini_robotika.png' && b.id !== 'image/Gemini_2.png';
+
   function renderRes() {
-    const list = BOOKS.filter(matches);
+    const list = BOOKS.filter(b => searchVisible(b) && matches(b));
     sel = Math.min(sel, Math.max(0, list.length - 1));
     $('#res').innerHTML = list.length
-      ? list.slice(0, 6).map((b, k) =>
+      ? list.map((b, k) =>
           `<div class="r${k === sel ? ' sel' : ''}" data-i="${b.i}"><i style="background-image:url('${IMG(b.id, 120)}');background-color:${b.bg}"></i><div><b>${hl(b.t)}</b><span>${hl(b.a)} · ${b.cat}</span></div></div>`
         ).join('')
-      : `<div class="none">No items match “${esc(query)}”. Try “arduino”, “robotika” or “vsat”.</div>`;
+      : `<div class="none">No items match “${esc(query)}”. Try “arduino”, “ugtv” or “vsat”.</div>`;
 
     $$('.r').forEach(r => {
       r.onmouseenter = () => {
@@ -54,7 +56,7 @@ function initSearch() {
   });
 
   q.addEventListener('keydown', e => {
-    const list = BOOKS.filter(matches).slice(0, 6);
+    const list = BOOKS.filter(b => searchVisible(b) && matches(b));
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       sel = (sel + 1) % Math.max(1, list.length);

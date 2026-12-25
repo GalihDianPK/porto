@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galih Dian — Computer Engineering &amp; AI Portfolio</title>
+  <meta name="description" content="Galih Dian Permana Kusuma — Computer Engineering student, Embedded Systems &amp; AI Engineer. Portfolio hero.">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./styles/fonts.css">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <!-- Scene Layer Stack -->
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <img class="layer plate" id="plate" alt="Galih Dian portfolio studio">
+      <div class="left-mask" aria-hidden="true"></div>
+      <img class="layer deco" id="deco" alt="ESP32 and Raspberry Pi 3D clay illustration">
+      <img class="layer deco-router" id="decoRouter" alt="Router and Modem 3D clay illustration">
+
+      <svg class="wm pre" id="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wmg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset=".5" stop-color="#f3f2f5" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#d9d8dc" stop-opacity=".28"/>
+          </linearGradient>
+        </defs>
+        <text id="wmText" x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">GALIH DIAN</text>
+      </svg>
+
+      <img class="layer cut" id="cut" alt="">
+      <div class="script pre" id="script">computer-engineering</div>
+
+      <div class="badge pre" id="badge">
+        <img id="badgeImg" alt="">
+        <div class="card">
+          <h4 id="cardTitle">ENGINEER<br>CARD</h4>
+          <span class="yr" id="cardYear">2026</span>
+          <div class="role" id="cardRole">COMPUTER ENGINEERING</div>
+          <div class="ph" id="cardPhoto"></div>
+          <div id="cardRows"></div>
+        </div>
+        <div class="hit" id="badgeHit"></div>
+      </div>
+
+      <video class="trans" id="trans" muted playsinline preload="auto"></video>
+      <img class="layer caseplate" id="caseplate" alt="">
+      <div class="screen" id="screen"><div class="flash" id="flash"></div></div>
+      <div class="screen-hit" id="screenHit" title="Next case"></div>
+    </div>
+  </div>
+
+  <!-- Viewport-Pinned UI Overlay -->
+  <div class="ui" id="ui">
+    <svg class="m-only m-wm pre" id="mwm" viewBox="0 0 1440 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset=".5" stop-color="#f3f2f5" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#d9d8dc" stop-opacity=".3"/>
+        </linearGradient>
+      </defs>
+      <text id="mwmText" x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#wmg2)">GALIH DIAN</text>
+    </svg>
+    <div class="m-only m-script pre" id="mscript">computer-engineering</div>
+    <div class="m-only m-badge pre" id="mbadge"></div>
+
+    <button class="tag t1 pre" id="navStudio">about &amp; exp</button>
+    <button class="tag t2 pre" id="navWork">projects</button>
+    <a class="tag t3 pre" href="https://github.com/GalihDianPK" target="_blank" rel="noopener" id="navContacts">github</a>
+    <a class="tag t4 pre" href="https://www.linkedin.com/in/galih-dian" target="_blank" rel="noopener" id="navDiscuss">linkedin</a>
+    <button class="logo" id="logo">GALIH DIAN</button>
+    <div class="hint pre" id="hint"><i></i><span id="hintText">scroll into the work</span></div>
+
+    <div class="case" id="caseUI">
+      <div class="ticket" id="ticket">
+        <span class="hole h1"></span><span class="hole h2"></span>
+        <span class="hole h3"></span><span class="hole h4"></span>
+        <h2 id="tTitle">BIOMETRIC DESKTOP</h2>
+        <div class="rows"><div id="tR1"></div><div id="tR2"></div><div id="tR3"></div></div>
+      </div>
+
+      <div class="desc" id="desc">
+        <div class="k" id="dKey"></div>
+        <p id="dText"></p>
+        <div class="num" id="dNum"></div>
+      </div>
+
+      <button class="nav-case prev dim" id="prev" aria-label="Previous case">
+        <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        <span>previous <br>case</span>
+      </button>
+      <button class="nav-case next" id="next" aria-label="Next case">
+        <span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span>next <br>case</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Config & App Scripts -->
+  <script defer src="./data/portfolio.config.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

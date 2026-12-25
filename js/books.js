@@ -34,7 +34,7 @@ function matches(b) {
   if (cat && b.cat !== cat) return false;
   if (!query) return true;
   const q = norm(query);
-  return norm(b.t + ' ' + b.a + ' ' + b.cat).includes(q);
+  return norm(b.t + ' ' + b.a + ' ' + b.cat + ' ' + (b.tags || []).join(' ')).includes(q);
 }
 
 function refilter() {

@@ -1,8 +1,10 @@
 /* ---------- my shelf ---------- */
 function syncSave() {
+  const pSave = $('#pSave');
+  if (!pSave) return;
   const on = focusB && shelf.has(focusB.i);
-  $('#pSave').textContent = on ? 'On your shelf ✓' : 'Add to shelf';
-  $('#pSave').classList.toggle('saved', !!on);
+  pSave.textContent = on ? 'On your shelf ✓' : 'Add to shelf';
+  pSave.classList.toggle('saved', !!on);
 }
 
 function renderShelf() {
@@ -25,7 +27,8 @@ function renderShelf() {
 function initShelf() {
   renderShelf();
 
-  $('#pSave').onclick = () => {
+  const pSave = $('#pSave');
+  if (pSave) pSave.onclick = () => {
     const b = focusB;
     if (!b) return;
     if (shelf.has(b.i)) {

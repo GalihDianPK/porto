@@ -37,20 +37,22 @@
   <div id="hero">
     <h1><span class="ln"><span>Building Smart <span id="mini" title="Shuffle the showcase"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> Hardware</span></span><span class="ln"><span>&amp; Intelligent Systems.</span></span></h1>
     <p id="sub">Computer Engineering student at Gunadarma University — bridging hardware, software, and event leadership.</p>
-    <button id="cta"><span id="ctaT">View Collections</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+    <div class="hero-actions">
+      <button id="cta"><span id="ctaT">View Collections</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+      <button id="aboutBtn" type="button"><span>About Me</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+    </div>
     <div id="chips"></div>
   </div>
 
   <div id="panel">
     <div class="panel-inner">
       <div id="pProgress"><span></span></div>
-      <div id="pCat">Branding</div>
-      <div id="pT">Rules of Marks</div>
-      <div id="pA">by Juno Okafor</div>
-      <div id="pM"><div><b id="pPg">212</b>pages</div><div><b id="pYr">2024</b>edition</div><div><b id="pRt">4.8</b>curator score</div></div>
+      <div id="pCat">Experience</div>
+      <div id="pT"></div>
+      <div id="pA"></div>
+      <div id="pM"></div>
       <div id="pN"></div>
       <div id="pContent"></div>
-      <div id="pB"><button class="pb dark" id="pRead">Read sample</button><button class="pb" id="pSave">Add to shelf</button></div>
     </div>
   </div>
 
@@ -65,6 +67,269 @@
   <div id="tip"></div>
   <div id="toast"></div>
   <div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 12l-7 1.6L9 20.5z" fill="#141414" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+  <div id="aboutPage" aria-hidden="true">
+    <div class="about-knit-seam" aria-hidden="true"></div>
+    <button id="aboutClose" type="button" aria-label="Back to showcase">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 7H2M6 3L2 7l4 4"/></svg>
+      <span>Kembali ke Beranda</span>
+    </button>
+    <div class="about-deco" id="aboutDeco" aria-hidden="true">
+      <svg id="aboutYarn"><path id="aboutYarnBg"/><path id="aboutYarnFg"/></svg>
+      <!-- Cluster 1: Diagonal geometric corner shards -->
+      <svg class="ab-geo ab-geo-1" viewBox="0 0 180 180" data-speed="0.18" data-rot="14">
+        <polygon points="10,20 165,15 110,70" fill="#1e2d4c"/>
+        <polygon points="85,15 165,15 135,95" fill="#e59538"/>
+        <polygon points="40,52 125,45 90,108" fill="#6aa0a8" opacity=".85"/>
+        <polygon points="118,52 165,15 155,120" fill="#d96b43" opacity=".9"/>
+      </svg>
+      <!-- Cluster 6: Sweeping teal & gold corner wave -->
+      <svg class="ab-geo ab-geo-6" viewBox="0 0 210 150" data-speed="-0.14" data-rot="-10">
+        <path d="M 10 135 Q 25 25 195 22 L 195 48 Q 75 50 42 135 Z" fill="#176d66"/>
+        <path d="M 10 135 Q 38 62 155 48 Q 85 82 52 135 Z" fill="#e8c37a" opacity=".9"/>
+        <path d="M 10 135 Q 15 48 115 36" fill="none" stroke="#1e2d4c" stroke-width="3" opacity=".5"/>
+      </svg>
+      <!-- Cluster 2: Overlapping diamonds & dot matrix -->
+      <svg class="ab-geo ab-geo-2" viewBox="0 0 200 220" data-speed="-0.16" data-rot="-16">
+        <polygon points="85,20 160,95 85,170 10,95" fill="#7aaea3" opacity=".85"/>
+        <polygon points="110,55 155,100 110,145 65,100" fill="#e07348" opacity=".9"/>
+        <rect x="64" y="18" width="44" height="44" transform="rotate(45 86 40)" fill="none" stroke="#22444d" stroke-width="6"/>
+        <g fill="#22444d" opacity=".6">
+          <circle cx="32" cy="150" r="3"/><circle cx="46" cy="150" r="3"/><circle cx="60" cy="150" r="3"/>
+          <circle cx="32" cy="164" r="3"/><circle cx="46" cy="164" r="3"/><circle cx="60" cy="164" r="3"/>
+          <circle cx="32" cy="178" r="3"/><circle cx="46" cy="178" r="3"/><circle cx="60" cy="178" r="3"/>
+        </g>
+      </svg>
+      <!-- Cluster 3: Connected hexagon cluster -->
+      <svg class="ab-geo ab-geo-3" viewBox="0 0 210 140" data-speed="0.15" data-rot="10">
+        <line x1="20" y1="70" x2="195" y2="70" stroke="#1e2d4c" stroke-width="2" stroke-dasharray="4 4" opacity=".45"/>
+        <polygon points="52,42 68,51 68,69 52,78 36,69 36,51" fill="#d9587a"/>
+        <polygon points="86,42 102,51 102,69 86,78 70,69 70,51" fill="#2c3e6b"/>
+        <polygon points="69,71 85,80 85,98 69,107 53,98 53,80" fill="#e6a145"/>
+        <polygon points="103,71 119,80 119,98 103,107 87,98 87,80" fill="#7aaea3"/>
+        <polygon points="120,42 136,51 136,69 120,78 104,69 104,51" fill="#5e4b75" opacity=".85"/>
+      </svg>
+      <!-- Cluster 7: Cascading cobalt, amber & navy rotated squares -->
+      <svg class="ab-geo ab-geo-7" viewBox="0 0 220 220" data-speed="0.17" data-rot="14">
+        <rect x="40" y="75" width="76" height="76" transform="rotate(45 78 113)" fill="#f2a93b"/>
+        <rect x="102" y="102" width="58" height="58" transform="rotate(45 131 131)" fill="#3f78d8"/>
+        <rect x="115" y="42" width="46" height="46" transform="rotate(45 138 65)" fill="none" stroke="#1e2d4c" stroke-width="9"/>
+        <rect x="58" y="34" width="38" height="38" transform="rotate(45 77 53)" fill="#1e2d4c"/>
+        <rect x="64" y="138" width="44" height="44" transform="rotate(45 86 160)" fill="none" stroke="#3f78d8" stroke-width="8"/>
+        <rect x="24" y="45" width="60" height="60" transform="rotate(45 54 75)" fill="none" stroke="#1e2d4c" stroke-width="2" opacity=".7"/>
+      </svg>
+      <!-- Cluster 4: Stepped Bauhaus chevron & triangle matrix -->
+      <svg class="ab-geo ab-geo-4" viewBox="0 0 200 180" data-speed="-0.14" data-rot="-12">
+        <polyline points="15,65 55,25 100,70 145,25 185,65" fill="none" stroke="#e59538" stroke-width="14" stroke-linecap="square"/>
+        <polyline points="35,98 75,58 120,103 165,58" fill="none" stroke="#1e2d4c" stroke-width="12" stroke-linecap="square"/>
+        <g fill="#d96b43" opacity=".8">
+          <polygon points="30,130 42,130 36,120"/><polygon points="50,130 62,130 56,120"/><polygon points="70,130 82,130 76,120"/>
+          <polygon points="40,148 52,148 46,138"/><polygon points="60,148 72,148 66,138"/><polygon points="80,148 92,148 86,138"/>
+        </g>
+      </svg>
+      <!-- Cluster 8: Coral red & navy scattered diamonds with circle -->
+      <svg class="ab-geo ab-geo-8" viewBox="0 0 210 210" data-speed="-0.16" data-rot="-15">
+        <circle cx="95" cy="128" r="46" fill="#f2a93b" opacity=".85"/>
+        <rect x="44" y="42" width="52" height="52" transform="rotate(45 70 68)" fill="#e84d35"/>
+        <rect x="108" y="88" width="44" height="44" transform="rotate(45 130 110)" fill="none" stroke="#e84d35" stroke-width="9"/>
+        <rect x="132" y="46" width="26" height="26" transform="rotate(45 145 59)" fill="#1e2d4c"/>
+        <rect x="52" y="128" width="38" height="38" transform="rotate(45 71 147)" fill="none" stroke="#1e2d4c" stroke-width="3"/>
+      </svg>
+      <!-- Cluster 5: Overlapping arcs & geometric diamonds -->
+      <svg class="ab-geo ab-geo-5" viewBox="0 0 200 190" data-speed="0.18" data-rot="16">
+        <path d="M 35 120 A 38 38 0 1 1 95 145" fill="none" stroke="#e07348" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 85 130 A 26 26 0 1 1 128 110" fill="none" stroke="#7aaea3" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 115 65 A 30 30 0 1 1 160 100" fill="none" stroke="#5e4b75" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="105,30 140,65 105,100 70,65" fill="#1e2d4c" opacity=".85"/>
+        <polygon points="138,75 162,99 138,123 114,99" fill="#e59538"/>
+      </svg>
+    </div>
+    <div class="about-wrap">
+      <div class="about-lanyard-col" id="aboutLanyardCol">
+        <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
+          <path id="lanyardPath" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="butt"></path>
+          <path id="lanyardPathEdge" fill="none" stroke="rgba(20,20,20,0.12)" stroke-width="40" stroke-linecap="butt"></path>
+          <path id="lanyardPathCore" fill="none" stroke="#f5f6f8" stroke-width="36" stroke-linecap="butt"></path>
+        </svg>
+        <div class="lanyard-rig" id="lanyardRig">
+          <div class="lanyard-clip" id="lanyardClip" aria-hidden="true">
+            <span class="lc-ring"></span>
+            <span class="lc-hook"></span>
+          </div>
+          <div class="lanyard-card" id="lanyardCard">
+            <div class="lc-glare" id="lanyardGlare" aria-hidden="true"></div>
+            <div class="lc-sleeve-holes" aria-hidden="true"><i></i><span></span><i></i></div>
+            <div class="lc-inner">
+              <div class="lc-head">
+                <div class="lc-title">ENGINEER<br>CARD</div>
+                <div class="lc-year">2026</div>
+              </div>
+              <div class="lc-dept">COMPUTER ENGINEERING</div>
+              <div class="lc-photo">
+                <img src="image/Foto Galih.png" alt="Galih Dian" draggable="false">
+              </div>
+              <div class="lc-rows">
+                <div><span>NAME</span><b>GALIH DIAN</b></div>
+                <div><span>FOCUS</span><b>EMBEDDED, IOT &amp; AI</b></div>
+                <div><span>AFFILIATION</span><b>UNIV. GUNADARMA</b></div>
+                <div><span>GITHUB</span><b>@GALIHDIANPK</b></div>
+                <div><span>LINKEDIN</span><b>IN/GALIH-DIAN</b></div>
+                <div style="border-bottom:none;padding-bottom:0;justify-content:center;color:rgba(20,20,20,.52);font-size:9.5px;margin-top:2px;letter-spacing:.08em">LOC: DEPOK / BOGOR, ID</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-bio-col">
+        <div class="about-kicker">TENTANG SAYA · PROFIL PRIBADI</div>
+        <h2>Merakit Perangkat, Mengembangkan Sistem, Mengawal Acara.</h2>
+        <p class="about-lead">Halo! Saya <b>Galih Dian Permana Kusuma</b>, mahasiswa Teknik Komputer Universitas Gunadarma (2024–2028) dan penerima beasiswa penuh (Full Scholarship Recipient) yang berfokus pada pengembangan hardware, software/IoT, serta kepemimpinan acara.</p>
+        <p class="about-body">Saat ini saya aktif sebagai Ketua Praktikum (PJ Praktikum) &amp; Asisten Riset di PSMURO Universitas Gunadarma, lulusan jalur AI Engineer pada Coding Camp 2026 (DBS Foundation &amp; Dicoding), serta mendalami operasional jaringan satelit (VSAT) dan sistem daya di PT Bintang Komunikasi Utama.</p>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <small>01 · PERANGKAT KERAS</small>
+            <b>IoT, Robotika &amp; PCB</b>
+            <p>Eksplorasi Arduino, ESP32, WeMos D1, Raspberry Pi, dan desain PCB mandiri.</p>
+          </div>
+          <div class="about-pillar">
+            <small>02 · AI &amp; JARINGAN</small>
+            <b>AI Engineering &amp; NOC</b>
+            <p>Sistem rekomendasi LLM, monitoring VSAT (Semeru/PRTG), dan MikroTik OpenVPN.</p>
+          </div>
+          <div class="about-pillar">
+            <small>03 · PRODUKSI</small>
+            <b>Acara, MC &amp; Media</b>
+            <p>Operasional FOH vMix, MC ESC 2026, serta manajemen alur acara hybrid.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-sections">
+      <section class="about-sec">
+        <div class="about-sec-head">
+          <span class="about-sec-kicker">01 · AKTIVITAS SAAT INI</span>
+          <h3>Kesibukan Sekarang</h3>
+        </div>
+        <div class="about-now-list">
+          <div class="about-now-item">
+            <span class="about-now-dot" aria-hidden="true"></span>
+            <div>
+              <b>Ketua Praktikum (PJ Praktikum) &amp; Asisten Lab</b>
+              <span class="about-now-org">Pusat Studi Multimedia dan Robotika Universitas Gunadarma (PSMURO) · Jun 2025 – Sekarang</span>
+              <p>Memimpin asisten laboratorium, mengatur jadwal praktikum, konsultasi mahasiswa, evaluasi proyek akhir, serta mengembangkan sistem otomasi &amp; IoT lab.</p>
+            </div>
+          </div>
+          <div class="about-now-item">
+            <span class="about-now-dot" aria-hidden="true"></span>
+            <div>
+              <b>Network &amp; VSAT Systems Intern</b>
+              <span class="about-now-org">PT Bintang Komunikasi Utama (PT BKU) · Okt 2026 – Feb 2027</span>
+              <p>Pemantauan site VSAT &amp; terestrial (NMS Semeru, PRTG, tiket MTGS), konfigurasi OpenVPN/MQTT di MikroTik via WinBox, serta pengecekan sistem daya solar/DC.</p>
+            </div>
+          </div>
+          <div class="about-now-item">
+            <span class="about-now-dot" aria-hidden="true"></span>
+            <div>
+              <b>AI Engineer Graduate &amp; Anggota Aktif GDGoC</b>
+              <span class="about-now-org">Coding Camp 2026 (DBS &amp; Dicoding) · GDGoC Universitas Gunadarma</span>
+              <p>Lulus penuh jalur AI Engineer (934 jam belajar, skor capstone Carevo 90/A) serta aktif mengikuti study jam dan seminar teknologi kampus.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-sec">
+        <div class="about-sec-head">
+          <span class="about-sec-kicker">02 · PROYEK UNGGULAN</span>
+          <h3>Karya Teknik, AI &amp; Laboratorium Pilihan</h3>
+        </div>
+        <div class="about-proj-grid">
+          <article class="about-proj-card">
+            <small>CAPSTONE · AI ENGINEER</small>
+            <h4>Carevo (PathFinder AI)</h4>
+            <p>Platform generator jalur belajar personal berbasis LLM, prompt engineering, dan skill-gap analysis (AI Career Matching) pada Coding Camp 2026 tim CC26-PSU173 dengan skor 90 (A).</p>
+          </article>
+          <article class="about-proj-card">
+            <small>ROBOTIKA &amp; IOT · ARDUINO / ESP32</small>
+            <h4>Robot Mobil 3-in-1 &amp; Smart Greenhouse</h4>
+            <p>Robot mobil multi-mode (Bluetooth, Wall Follower, Line Follower) serta rumah kaca pintar ESP32 dengan sensor DHT11/kelembapan tanah, Smart House PCB (LCD, kipas, buzzer), dan ThingSpeak Cloud.</p>
+          </article>
+          <article class="about-proj-card">
+            <small>SISTEM ABSENSI · WEMOS &amp; RASPBERRY PI</small>
+            <h4>Absensi RFID &amp; Biometrik PSMURO</h4>
+            <p>Perangkat absensi otomatis WeMos D1 &amp; RFID RC522 ke Google Sheets, serta unit absensi biometrik Raspberry Pi (kamera, keypad, fingerprint) dengan antarmuka web dan casing 3D printing.</p>
+          </article>
+          <article class="about-proj-card">
+            <small>ELEKTRONIKA · ARDUINO &amp; PCB MANDIRI</small>
+            <h4>Penjemur Ikan Otomatis &amp; PCB Sensor</h4>
+            <p>Purwarupa Arduino Uno (C++) dengan sensor hujan, servo 180°, atap otomatis &amp; pemanas, serta rangkaian Indikator Ketinggian Air, Sensor Banjir (LM741), dan Flip-Flop hasil etching PCB mandiri.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-sec">
+        <div class="about-sec-head">
+          <span class="about-sec-kicker">03 · KEPEMIMPINAN &amp; ACARA</span>
+          <h3>Pengalaman Organisasi &amp; Lapangan</h3>
+        </div>
+        <div class="about-lead-list">
+          <div class="about-lead-item">
+            <b>MC &amp; Koordinator Perlengkapan — Embedded System Competition (ESC) 2026</b>
+            <p>Mengawal kompetisi tingkat universitas selama 3 minggu hingga grand final yang dihadiri pimpinan kampus, sekaligus diliput melalui wawancara eksklusif UGTV dan dua edisi koran UGNews.</p>
+          </div>
+          <div class="about-lead-item">
+            <b>Production &amp; Event Volunteer (FOH / vMix) — Kolaboria 2026 Pre-Event</b>
+            <p>Mengelola operasional teknis dari meja kontrol FOH, pergantian layout vMix, dan ketepatan rundown pada acara hybrid ±300 peserta di Auditorium Setda Kabupaten Bogor.</p>
+          </div>
+          <div class="about-lead-item">
+            <b>Praktikum Jaringan Komputer &amp; Pengalaman Organisasi Awal</b>
+            <p>Pengalaman langsung crimping RJ-45, pengujian LAN tester, switch, patch panel, dan rack server, dilengkapi fondasi kepemimpinan sejak menjabat Ketua OSIS periode 2022–2023.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-sec">
+        <div class="about-sec-head">
+          <span class="about-sec-kicker">04 · PERANGKAT &amp; TEKNOLOGI UTAMA</span>
+          <h3>Alat &amp; Tech Stack yang Dikuasai</h3>
+        </div>
+        <div class="about-stack-groups">
+          <div class="about-stack-group">
+            <small>PERANGKAT KERAS &amp; IOT</small>
+            <div class="about-pills">
+              <span>Arduino Uno</span><span>ESP32</span><span>WeMos D1</span><span>Raspberry Pi</span><span>RFID RC522</span><span>PCB Etching / KiCad</span><span>3D Printing</span>
+            </div>
+          </div>
+          <div class="about-stack-group">
+            <small>AI, JARINGAN &amp; PERANGKAT LUNAK</small>
+            <div class="about-pills">
+              <span>Python &amp; LLM</span><span>C++</span><span>MikroTik (WinBox)</span><span>PRTG &amp; NMS Semeru</span><span>OpenVPN / MQTT</span><span>ThingSpeak</span><span>HTML / CSS / JS</span>
+            </div>
+          </div>
+          <div class="about-stack-group">
+            <small>MEDIA &amp; OPERASIONAL</small>
+            <div class="about-pills">
+              <span>vMix</span><span>OBS Studio</span><span>FOH Live Control</span><span>Public Speaking (MC)</span><span>Manajemen Lab &amp; Logistik</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="about-bottom-cta">
+        <a class="about-cta-btn dark" href="https://www.linkedin.com/in/galih-dian/" target="_blank" rel="noopener noreferrer">Lihat Aktivitas Lengkap di LinkedIn →</a>
+        <a class="about-cta-btn" href="https://github.com/GalihDianPK" target="_blank" rel="noopener noreferrer">Jelajahi Kode di GitHub →</a>
+      </div>
+    </div>
+  </div>
+
+  <audio id="aboutBgm" src="image/about%20me/AKU%20MILIKMU%20-%20Dewa%2019%20%5B%20KARAOKE%20HD%20%5D%20Nada%20Wanita.mp3" loop playsinline></audio>
+  <div id="aboutAudioCtrl">
+    <button id="aboutAudioMute" type="button" aria-label="Mute or unmute About Me music" title="Mute / Unmute">
+      <span class="pam-icon" aria-hidden="true">🔊</span>
+      <span class="pam-label">Sound On</span>
+    </button>
+    <input id="aboutAudioVol" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Volume control" title="Volume">
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>

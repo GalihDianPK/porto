@@ -36,6 +36,16 @@ function onPath(u) {
 }
 
 /* ---------- layouts (targets) ---------- */
+const FOCUS_PAIRS = [
+  ['image/Gemini_BKU.png', 'image/Gemini_Vsat.png'],
+  ['image/Gemini_2.png', 'image/Gemini_Generated_Image_586472a87cf3aa8d.png'],
+  ['image/Gemini_Muro.png', 'image/Gemini_robotika.png']
+];
+
+function getFocusPair(bId) {
+  return focusB ? FOCUS_PAIRS.find(p => p.includes(focusB.id) && p.includes(bId)) : null;
+}
+
 function targets(t) {
   const act = BOOKS.filter(b => b.active);
   const n = Math.max(1, act.length);
@@ -51,10 +61,13 @@ function targets(t) {
     const sway = Math.sin(t * .45 + b.i) * 2.2;
 
     if (focusB) {
-      if (b === focusB) {
+      const pair = getFocusPair(b.id);
+      if (b === focusB || pair) {
         if (b.nobg) {
-          const fx = W / 2;
+          const offset = pair ? (MOB ? 110 : 210) * (b.id === pair[0] ? -1 : 1) : 0;
+          const fx = W / 2 + offset;
           const fy = H * .52;
+          const baseScale = pair ? (MOB ? .76 : .9) : (MOB ? .92 : 1.08);
           Object.assign(tg, {
             x: fx,
             y: fy + Math.sin(t * 2.1) * 10,
@@ -62,8 +75,8 @@ function targets(t) {
             rz: Math.sin(t * 1.25) * 5,
             rx: (my - .5) * -8 + Math.cos(t * 1.7) * 5,
             ry: (mx - .5) * 16 + Math.sin(t * 1.15) * 10,
-            s: (MOB ? .92 : 1.08) + Math.sin(t * 2.1) * .02,
-            o: .28,
+            s: baseScale + Math.sin(t * 2.1) * .02,
+            o: pair ? .30 : .28,
             open: 0
           });
         } else {
@@ -237,7 +250,8 @@ function loop(now) {
     }
     const sub = 4;
     for (let s = 0; s < sub; s++) step(b, dt / sub);
-    render(b, b === focusB ? 65 : (b === drag?.b || b.hov) ? 28 : 2 + i * 2);
+    const isPair = Boolean(getFocusPair(b.id));
+    render(b, b === focusB ? 65 : isPair ? 64 : (b === drag?.b || b.hov) ? 28 : 2 + i * 2);
   });
 
   requestAnimationFrame(loop);
