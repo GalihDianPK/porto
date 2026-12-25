@@ -379,7 +379,7 @@ while True:
       { label: '03 · FOKUS', title: 'Public Speaking &amp; Koordinasi Teknis', desc: 'Menjaga energi panggung &amp; kesiapan di balik layar' }
     ],
     photos: [
-      { src: 'image/ugnews/esc-mc.mp4', type: 'video', caption: 'Video MC ESC 2026', aspect: 4 / 3 },
+      { src: 'image/ugnews/esc-mc.mp4', type: 'video', poster: 'image/ugnews/mc-duo-esc.jpg', caption: 'Video MC ESC 2026', aspect: 4 / 3 },
       { src: 'image/ugnews/mc-esc.jpg', caption: 'MC Embedded System Competition 2026', aspect: 576 / 1024, zoom: 1.42, pos: '45% 85%' },
       { src: 'image/ugnews/koran-mc.jpg', caption: 'Liputan Koran UGNews — MC ESC 2026', aspect: 441 / 662 },
       { src: 'image/ugnews/koran-opini.jpg', caption: 'Koran UGNews — Sudut Pandang Mahasiswa', aspect: 665 / 942 }

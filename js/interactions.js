@@ -628,6 +628,7 @@ function setupPanelEffects() {
       if (nameEl) nameEl.style.opacity = '0';
     };
 
+    renderRibbonStage();
     const tick = () => {
       if (!focusB || !ribbonState) return;
       renderRibbonStage();
@@ -810,8 +811,9 @@ function openBook(b) {
               }
               const landStyle = styleParts.length ? `style="${styleParts.join(';')}"` : '';
               const mutedAttr = p.muted ? ' muted' : '';
+              const posterAttr = p.poster ? ` poster="${p.poster}"` : '';
               const landTag = isVid
-                ? `<video src="${p.src}" autoplay loop playsinline preload="metadata"${mutedAttr} ${landStyle}></video>`
+                ? `<video src="${p.src}" autoplay loop playsinline preload="auto"${mutedAttr}${posterAttr} ${landStyle}></video>`
                 : `<img src="${p.src}" alt="${p.caption || b.t}" ${landStyle}>`;
               const aspAttr = p.aspect ? ` data-aspect="${p.aspect}"` : '';
               const ribSrc = p.ribbonSrc || (ribbonVideoSrc && idx > 0 ? ribbonVideoSrc : '');
