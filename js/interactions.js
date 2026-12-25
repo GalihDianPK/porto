@@ -239,12 +239,15 @@ function renderRibbonStage() {
       const rz = (-Math.atan2(pt.ty, Math.hypot(pt.tx, pt.tz)) * 180) / Math.PI;
       const fadeIn = rSpan(s, RIB_CARD_W, RIB_CARD_W + 1.8);
       if (c.ribVid) {
-        c.ribVid.style.opacity = '1';
+        const vidReady = c.ribVid.readyState >= 2;
+        c.ribVid.style.opacity = vidReady ? '1' : '0';
         if (c.ribVid.paused && !c.ribVid.dataset.fadingOut && !c.ribVid.dataset.audioDone) {
           c.ribVid.play().catch(() => {});
         }
+        if (c.landMedia) c.landMedia.style.opacity = vidReady ? '0' : '1';
+      } else if (c.landMedia) {
+        c.landMedia.style.opacity = '0';
       }
-      if (c.landMedia) c.landMedia.style.opacity = '0';
       c.el.style.width = '800px';
       c.el.style.height = '502px';
       c.el.style.marginLeft = '-400px';
@@ -564,11 +567,20 @@ function setupPanelEffects() {
             ribVid.play().catch(() => {});
           }, { once: true });
         } else {
-          ribVid.addEventListener('loadedmetadata', () => {
-            if (ribToken !== activeBookToken || ribVid.dataset.fadingOut) return;
-            const dur = ribVid.duration || 16;
-            ribVid.currentTime = (dur * ((idx * 0.24) % 0.95));
-          }, { once: true });
+          const applyStagger = () => {
+            if (ribToken !== activeBookToken || ribVid.dataset.fadingOut || ribVid.dataset.staggered) return;
+            const dur = ribVid.duration;
+            if (!dur || !isFinite(dur)) return;
+            const targetT = dur * (((idx * 0.27) + 0.11) % 0.88);
+            if (ribVid.seekable && ribVid.seekable.length > 0) {
+              ribVid.dataset.staggered = '1';
+              ribVid.currentTime = targetT;
+              ribVid.play().catch(() => {});
+            }
+          };
+          ribVid.addEventListener('canplay', applyStagger, { once: true });
+          ribVid.addEventListener('loadeddata', applyStagger, { once: true });
+          if (ribVid.readyState >= 2) applyStagger();
         }
       }
       return cardObj;
