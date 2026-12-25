@@ -382,7 +382,9 @@ while True:
       { src: 'image/ugnews/esc-mc.mp4', type: 'video', poster: 'image/ugnews/mc-duo-esc.jpg', caption: 'Video MC ESC 2026', aspect: 4 / 3 },
       { src: 'image/ugnews/mc-esc.jpg', caption: 'MC Embedded System Competition 2026', aspect: 576 / 1024, zoom: 1.42, pos: '45% 85%' },
       { src: 'image/ugnews/koran-mc.jpg', caption: 'Liputan Koran UGNews — MC ESC 2026', aspect: 441 / 662 },
-      { src: 'image/ugnews/koran-opini.jpg', caption: 'Koran UGNews — Sudut Pandang Mahasiswa', aspect: 665 / 942 }
+      { src: 'image/ugnews/koran-opini.jpg', caption: 'Koran UGNews — Sudut Pandang Mahasiswa', aspect: 665 / 942 },
+      { src: 'image/ugnews/mc-duo-esc.jpg', ribbonPhoto: true, caption: 'Bersama rekan MC — Grand Final ESC 2026', aspect: 3 / 2, pos: 'center 28%' },
+      { src: 'image/ugnews/grand-final-esc.jpg', ribbonPhoto: true, caption: 'Foto bersama pemenang, panitia & pimpinan kampus', aspect: 3 / 2, pos: 'center 55%' }
     ],
     content: `
       <div class="pc-sec">

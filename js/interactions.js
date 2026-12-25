@@ -816,7 +816,7 @@ function openBook(b) {
                 ? `<video src="${p.src}" autoplay loop playsinline preload="auto"${mutedAttr}${posterAttr} ${landStyle}></video>`
                 : `<img src="${p.src}" alt="${p.caption || b.t}" ${landStyle}>`;
               const aspAttr = p.aspect ? ` data-aspect="${p.aspect}"` : '';
-              const ribSrc = p.ribbonSrc || (ribbonVideoSrc && idx > 0 ? ribbonVideoSrc : '');
+              const ribSrc = p.ribbonSrc || (ribbonVideoSrc && idx > 0 && !p.ribbonPhoto ? ribbonVideoSrc : '');
               if (ribSrc) {
                 const ribMirrorStyle = p.ribbonMirror ? ' style="transform:scaleX(-1)"' : '';
                 const ribMutedAttr = p.ribbonMuted === false ? '' : ' muted';
