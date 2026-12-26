@@ -1263,11 +1263,22 @@ body.focus #close {
   display: flex;
   gap: 8px;
   transform: translate(-50%, 90px);
-  transition: transform .6s var(--out);
+  transition: transform .5s var(--out), bottom .45s var(--out), left .45s var(--out), right .45s var(--out), padding .45s var(--out);
 }
 
 body.focus #nav {
   transform: translate(-50%, 0);
+}
+
+body.focus.nav-sides #nav {
+  left: 0;
+  right: 0;
+  top: 50%;
+  bottom: auto;
+  justify-content: space-between;
+  padding: 0 22px;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 #nav button {
@@ -1278,6 +1289,7 @@ body.focus #nav {
   box-shadow: 0 8px 22px -12px rgba(60, 45, 25, .4);
   display: grid;
   place-items: center;
+  pointer-events: auto;
   transition: transform .35s var(--spring);
 }
 
@@ -1547,7 +1559,8 @@ body.about-open #aboutAudioCtrl {
   z-index: 2;
 }
 
-#aboutBtn {
+#aboutBtn,
+#exploreBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1564,19 +1577,22 @@ body.about-open #aboutAudioCtrl {
   transition: transform .25s var(--out), background .25s var(--out), border-color .25s var(--out);
 }
 
-#aboutBtn:hover {
+#aboutBtn:hover,
+#exploreBtn:hover {
   transform: translateY(-2px);
   background: #ffffff;
   border-color: #141414;
 }
 
-#aboutBtn svg {
+#aboutBtn svg,
+#exploreBtn svg {
   width: 14px;
   height: 14px;
   transition: transform .25s var(--out);
 }
 
-#aboutBtn:hover svg {
+#aboutBtn:hover svg,
+#exploreBtn:hover svg {
   transform: translateX(3px);
 }
 

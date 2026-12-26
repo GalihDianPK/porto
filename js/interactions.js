@@ -128,6 +128,7 @@ function updatePanelProgress() {
   wrap.classList.toggle('on', max > 8);
   const ratio = max > 0 ? Math.min(1, Math.max(0, panel.scrollTop / max)) : 0;
   bar.style.width = (ratio * 100).toFixed(1) + '%';
+  document.body.classList.toggle('nav-sides', document.body.classList.contains('focus') && panel.scrollTop > 120);
 }
 
 function renderRibbonStage() {
@@ -870,6 +871,7 @@ function openBook(b) {
   const pReadBtn = $('#pRead');
   if (pReadBtn) pReadBtn.style.display = b.nobg ? 'none' : '';
   $('#panel').scrollTop = 0;
+  document.body.classList.remove('nav-sides');
   setupPanelEffects();
 
   const bgm = $('#pBgm');
@@ -1011,7 +1013,7 @@ function closeBook() {
   const b = focusB;
   b.v.rz += 40;
   focusB = null;
-  document.body.classList.remove('focus');
+  document.body.classList.remove('focus', 'nav-sides');
 }
 
 function cycle(dir) {
@@ -1201,6 +1203,13 @@ function initInteractions() {
   };
 
   $('#cta').onclick = () => setMode(mode === 'grid' ? 'orbit' : 'grid');
+  const exploreBtn = $('#exploreBtn');
+  if (exploreBtn) {
+    exploreBtn.onclick = () => {
+      const muro = BOOKS.find(b => b.id === 'image/Gemini_Muro.png');
+      if (muro) openBook(muro);
+    };
+  }
   $$('#layoutBtns button').forEach(b => {
     b.onclick = () => setMode(b.dataset.l);
   });
