@@ -146,15 +146,18 @@ function renderRibbonStage() {
   if (!ribbonState) return;
   const { panel, track, stage, l1, l2, cap, cue, rule, cards, nameEl } = ribbonState;
   const trackRect = track.getBoundingClientRect();
-  const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-  const scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
+  const stickyTop = ribbonState.stickyTop;
+  const scrollable = ribbonState.scrollable;
   const target = rClamp((stickyTop - trackRect.top) / scrollable);
-  ribbonState.p += (target - ribbonState.p) * 0.06;
-  if (Math.abs(target - ribbonState.p) < 0.00005) ribbonState.p = target;
+  ribbonState.p += (target - ribbonState.p) * 0.08;
+  if (Math.abs(target - ribbonState.p) < 0.0001) ribbonState.p = target;
+  if (ribbonState.lastP === ribbonState.p && !ribbonState.forceRender) return;
+  ribbonState.lastP = ribbonState.p;
+  ribbonState.forceRender = false;
 
   const pp = ribbonState.p;
-  const stageW = stage.clientWidth || window.innerWidth;
-  const stageH = stage.clientHeight || window.innerHeight;
+  const stageW = ribbonState.stageW || window.innerWidth;
+  const stageH = ribbonState.stageH || window.innerHeight;
   const asp = stageW / Math.max(1, stageH);
   const fov = asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : 35;
   const tanH = Math.tan((fov * Math.PI) / 360);
@@ -598,6 +601,14 @@ function setupPanelEffects() {
       return cardObj;
     });
     const nameEl = $('#prName');
+    const measureRibbon = () => {
+      if (!ribbonState) return;
+      ribbonState.stickyTop = parseFloat(getComputedStyle(stageEl).top) || 0;
+      ribbonState.scrollable = Math.max(1, track.offsetHeight - stageEl.offsetHeight);
+      ribbonState.stageW = stageEl.clientWidth || window.innerWidth;
+      ribbonState.stageH = stageEl.clientHeight || window.innerHeight;
+      ribbonState.forceRender = true;
+    };
     ribbonState = {
       panel,
       track,
@@ -610,8 +621,26 @@ function setupPanelEffects() {
       rule: $('#pRibbonRule'),
       nameEl,
       cards,
-      p: 0
+      p: 0,
+      lastP: -1,
+      forceRender: true,
+      stickyTop: 0,
+      scrollable: 1,
+      stageW: window.innerWidth,
+      stageH: window.innerHeight
     };
+    measureRibbon();
+    if (!window._ribbonResizeBound) {
+      window._ribbonResizeBound = true;
+      addEventListener('resize', () => {
+        if (!ribbonState) return;
+        ribbonState.stickyTop = parseFloat(getComputedStyle(ribbonState.stage).top) || 0;
+        ribbonState.scrollable = Math.max(1, ribbonState.track.offsetHeight - ribbonState.stage.offsetHeight);
+        ribbonState.stageW = ribbonState.stage.clientWidth || window.innerWidth;
+        ribbonState.stageH = ribbonState.stage.clientHeight || window.innerHeight;
+        ribbonState.forceRender = true;
+      });
+    }
     stageEl.onpointermove = e => {
       if (!ribbonState || ribbonState.p < 0.84) {
         nameEl.style.opacity = '0';
@@ -1450,6 +1479,10 @@ function initInteractions() {
     const stepLanyard = now => {
       const dt = Math.min(0.032, Math.max(0.001, (now - lastFrameT) * 0.001));
       lastFrameT = now;
+      if (!document.body.classList.contains('about-open')) {
+        requestAnimationFrame(stepLanyard);
+        return;
+      }
       const t = now * 0.001;
 
       // Natural irregular wind gusts (overlapping incommensurate waves + slow gust envelope)

@@ -232,6 +232,11 @@ function loop(now) {
   last = now;
   const t = (now - t0) / 1000;
 
+  if (document.body.classList.contains('about-open')) {
+    requestAnimationFrame(loop);
+    return;
+  }
+
   if (mode === 'orbit' && !focusB && !stageDrag) phase += dt * .035;
   phase += phaseV;
   phaseV *= Math.pow(.93, dt * 60);
@@ -239,6 +244,12 @@ function loop(now) {
   targets(t);
   const order = [...BOOKS].sort((a, b) => (a.p.z + a.p.s * 40) - (b.p.z + b.p.s * 40));
   order.forEach((b, i) => {
+    const isPair = Boolean(getFocusPair(b.id));
+    if (focusB && b !== focusB && !isPair && b.p.o <= 0.01) {
+      b.el.style.opacity = '0';
+      b.sh.style.opacity = '0';
+      return;
+    }
     // staggered intro: books burst out from the headline
     const delay = .25 + b.i * .07;
     if (t < delay) {
@@ -250,7 +261,6 @@ function loop(now) {
     }
     const sub = 4;
     for (let s = 0; s < sub; s++) step(b, dt / sub);
-    const isPair = Boolean(getFocusPair(b.id));
     render(b, b === focusB ? 65 : isPair ? 64 : (b === drag?.b || b.hov) ? 28 : 2 + i * 2);
   });
 

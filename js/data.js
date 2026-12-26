@@ -8,7 +8,10 @@ const WEBP_COVERS = new Set([
   'image/Gemini_CodingCamp.png',
   'image/Gemini_Generated_Image_586472a87cf3aa8d.png',
   'image/Gemini_Google.png',
-  'image/Gemini_UGTV.png'
+  'image/Gemini_UGTV.png',
+  'image/Gemini_BKU.png',
+  'image/Gemini_robotika.png',
+  'image/Gemini_2.png'
 ]);
 
 /** Build a cover image URL for a book ID (supports local paths in image/ or remote IDs). */
