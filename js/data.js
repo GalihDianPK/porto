@@ -1,7 +1,19 @@
 const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
 
+const WEBP_COVERS = new Set([
+  'image/Gemini_Muro.png',
+  'image/Gemini_Vsat.png',
+  'image/Gemini_Production.png',
+  'image/Gemini_Osis.png',
+  'image/Gemini_CodingCamp.png',
+  'image/Gemini_Generated_Image_586472a87cf3aa8d.png',
+  'image/Gemini_Google.png',
+  'image/Gemini_UGTV.png'
+]);
+
 /** Build a cover image URL for a book ID (supports local paths in image/ or remote IDs). */
 const IMG = (id, w) => {
+  if (WEBP_COVERS.has(id)) return id.replace(/\.png$/i, '.webp');
   if (id.includes('/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(id)) return id;
   return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CF + id + '.png')}&w=${w}&q=85`;
 };

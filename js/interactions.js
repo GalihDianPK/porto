@@ -128,7 +128,18 @@ function updatePanelProgress() {
   wrap.classList.toggle('on', max > 8);
   const ratio = max > 0 ? Math.min(1, Math.max(0, panel.scrollTop / max)) : 0;
   bar.style.width = (ratio * 100).toFixed(1) + '%';
-  document.body.classList.toggle('nav-sides', document.body.classList.contains('focus') && panel.scrollTop > 120);
+  const isFocus = document.body.classList.contains('focus');
+  let inTextSection = false;
+  if (isFocus) {
+    const firstSec = $('#pContent .pc-sec');
+    if (firstSec) {
+      const panelRect = panel.getBoundingClientRect();
+      inTextSection = firstSec.getBoundingClientRect().top <= panelRect.top + panel.clientHeight * 0.72;
+    } else {
+      inTextSection = panel.scrollTop > 120;
+    }
+  }
+  document.body.classList.toggle('nav-sides', inTextSection);
 }
 
 function renderRibbonStage() {
