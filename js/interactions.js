@@ -1041,7 +1041,8 @@ function cycle(dir) {
 function setMode(m) {
   mode = m;
   document.body.classList.toggle('grid', m === 'grid');
-  $('#ctaT').textContent = m === 'grid' ? 'Back to Orbit' : 'View Collections';
+  const ctaT = $('#ctaT');
+  if (ctaT) ctaT.textContent = m === 'grid' ? 'Back to Orbit' : 'View Collections';
   $$('#layoutBtns button').forEach(b => b.classList.toggle('on', b.dataset.l === m));
   BOOKS.forEach(b => {
     b.v.rz += (b.seed - .5) * 80;
@@ -1213,7 +1214,8 @@ function initInteractions() {
     toast(focusB.openT > .5 ? 'Opened to the first page' : 'Sample closed');
   };
 
-  $('#cta').onclick = () => setMode(mode === 'grid' ? 'orbit' : 'grid');
+  const ctaBtn = $('#cta');
+  if (ctaBtn) ctaBtn.onclick = () => setMode(mode === 'grid' ? 'orbit' : 'grid');
   const exploreBtn = $('#exploreBtn');
   if (exploreBtn) {
     exploreBtn.onclick = () => {

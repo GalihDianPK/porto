@@ -1577,11 +1577,25 @@ body.about-open #aboutAudioCtrl {
   transition: transform .25s var(--out), background .25s var(--out), border-color .25s var(--out);
 }
 
-#aboutBtn:hover,
+#aboutBtn {
+  background: var(--ink);
+  color: #f4f1ea;
+  border-color: var(--ink);
+}
+
+#aboutBtn:hover {
+  background: #2b2b2b;
+  border-color: #2b2b2b;
+}
+
 #exploreBtn:hover {
   transform: translateY(-2px);
   background: #ffffff;
   border-color: #141414;
+}
+
+#aboutBtn:hover {
+  transform: translateY(-2px);
 }
 
 #aboutBtn svg,
