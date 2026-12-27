@@ -1410,6 +1410,11 @@ function initInteractions() {
     } else if (e.target.closest('#aboutClose')) {
       e.preventDefault();
       toggleAbout(false);
+    } else if (e.target.closest('#aboutExploreBtn')) {
+      e.preventDefault();
+      toggleAbout(false);
+      const muro = BOOKS.find(b => b.id === 'image/Gemini_Muro.png');
+      if (muro) openBook(muro);
     }
   });
   addEventListener('keydown', e => {
