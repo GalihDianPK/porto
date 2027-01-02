@@ -147,9 +147,11 @@
     <div class="about-wrap">
       <div class="about-lanyard-col" id="aboutLanyardCol">
         <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
-          <path id="lanyardPath" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="butt"></path>
-          <path id="lanyardPathEdge" fill="none" stroke="rgba(20,20,20,0.12)" stroke-width="40" stroke-linecap="butt"></path>
-          <path id="lanyardPathCore" fill="none" stroke="#f5f6f8" stroke-width="36" stroke-linecap="butt"></path>
+          <path id="lanyardPathEdge" fill="none" stroke="#0b0c0e" stroke-width="40" stroke-linecap="butt" d="M 160 0 L 160 116"></path>
+          <path id="lanyardPathCore" fill="none" stroke="#1b1e24" stroke-width="35" stroke-linecap="butt" d="M 160 0 L 160 116"></path>
+          <text class="lanyard-strap-text" dominant-baseline="middle">
+            <textPath href="#lanyardPathCore" startOffset="54%" text-anchor="middle">✦ GALIH DIAN</textPath>
+          </text>
         </svg>
         <div class="lanyard-rig" id="lanyardRig">
           <div class="lanyard-clip" id="lanyardClip" aria-hidden="true">
@@ -160,21 +162,67 @@
             <div class="lc-glare" id="lanyardGlare" aria-hidden="true"></div>
             <div class="lc-sleeve-holes" aria-hidden="true"><i></i><span></span><i></i></div>
             <div class="lc-inner">
-              <div class="lc-head">
-                <div class="lc-title">ENGINEER<br>CARD</div>
-                <div class="lc-year">2026</div>
+              <div class="lc-frame-line" aria-hidden="true"></div>
+
+              <div class="lc-top-bar">
+                <div class="lc-badge-group">
+                  <span class="lc-badge-dark">UG · 2026</span>
+                  <span class="lc-badge-accent">IOT · AI</span>
+                </div>
+                <div class="lc-emblem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" fill="#141518"/>
+                    <path d="M7 9h5v6H7zM14 9h3v2.2h-3zM14 12.8h3V15h-3z" fill="#f4f1ea"/>
+                    <circle cx="15.5" cy="10.1" r=".7" fill="#d96b43"/>
+                  </svg>
+                  <span>UNIV.<br>GUNADARMA</span>
+                </div>
               </div>
-              <div class="lc-dept">COMPUTER ENGINEERING</div>
-              <div class="lc-photo">
-                <img src="image/Foto Galih.webp" alt="Galih Dian" loading="lazy" draggable="false">
+
+              <div class="lc-hero-word" aria-hidden="true">ENGINEER</div>
+
+              <div class="lc-poster-bg" aria-hidden="true">
+                <svg viewBox="0 0 210 210" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="lcGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(244,241,234,0.11)" stroke-width="0.7"/>
+                    </pattern>
+                  </defs>
+                  <rect width="210" height="210" fill="#15263a"/>
+                  <rect width="210" height="210" fill="url(#lcGrid)"/>
+                  <polygon points="0,152 210,72 210,94 0,174" fill="rgba(217,107,67,0.38)"/>
+                  <g fill="none" stroke="rgba(244,241,234,0.28)" stroke-width="1.2">
+                    <path d="M 14 28 H 58 L 76 46 H 126"/>
+                    <path d="M 18 184 H 82 L 98 168 H 168"/>
+                    <path d="M 186 24 V 66 L 164 88"/>
+                    <circle cx="14" cy="28" r="3" fill="#d96b43" stroke="none"/>
+                    <circle cx="126" cy="46" r="2.5" fill="#f4f1ea" stroke="none"/>
+                    <circle cx="168" cy="168" r="3" fill="#d96b43" stroke="none"/>
+                    <circle cx="186" cy="24" r="2.5" fill="#f4f1ea" stroke="none"/>
+                  </g>
+                  <text x="12" y="18" fill="rgba(244,241,234,0.52)" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="1.2">SYS://CE-24</text>
+                  <text x="198" y="198" text-anchor="end" fill="rgba(244,241,234,0.45)" font-family="ui-monospace, monospace" font-size="7">NODE_01</text>
+                </svg>
               </div>
-              <div class="lc-rows">
-                <div><span>NAME</span><b>GALIH DIAN</b></div>
-                <div><span>FOCUS</span><b>EMBEDDED, IOT &amp; AI</b></div>
-                <div><span>AFFILIATION</span><b>UNIV. GUNADARMA</b></div>
-                <div><span>GITHUB</span><b>@GALIHDIANPK</b></div>
-                <div><span>LINKEDIN</span><b>IN/GALIH-DIAN</b></div>
-                <div style="border-bottom:none;padding-bottom:0;justify-content:center;color:rgba(20,20,20,.52);font-size:9.5px;margin-top:2px;letter-spacing:.08em">LOC: DEPOK / BOGOR, ID</div>
+
+              <div class="lc-side-label">TEKNIK KOMPUTER</div>
+
+              <img class="lc-cutout" src="image/foto-galih-cutout.webp" alt="Galih Dian Permana Kusuma" loading="lazy" draggable="false">
+
+              <div class="lc-name-sticker">
+                <span>GALIH DIAN PERMANA K.</span>
+              </div>
+
+              <div class="lc-footer">
+                <div class="lc-footer-left">
+                  <div class="lc-portfolio-word">PORTFOLIO</div>
+                  <div class="lc-portfolio-sub"><i></i> EMBEDDED · IOT · AI</div>
+                </div>
+                <div class="lc-footer-right">
+                  <div>@GALIHDIANPK</div>
+                  <div>IN/GALIH-DIAN</div>
+                  <div class="lc-loc">DEPOK / BOGOR, ID</div>
+                </div>
               </div>
             </div>
           </div>

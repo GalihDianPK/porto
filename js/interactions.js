@@ -1566,13 +1566,13 @@ function initInteractions() {
 
       // Dynamic shadow deepens slightly as card lifts or swings away
       const shX = (-px * 0.12 - ry * 0.5).toFixed(1);
-      const shY = (24 + Math.max(-10, -py * 0.08)).toFixed(1);
-      lanyardCard.style.boxShadow = `${shX}px ${shY}px 50px rgba(0, 0, 0, .2), inset 0 1px 2px rgba(255, 255, 255, .9)`;
+      const shY = (26 + Math.max(-10, -py * 0.08)).toFixed(1);
+      lanyardCard.style.boxShadow = `${shX}px ${shY}px 48px rgba(0, 0, 0, .34), inset 0 1px 1px rgba(255, 255, 255, .22), inset 0 -1px 2px rgba(0, 0, 0, .55)`;
 
       if (lanyardGlare) {
         const mag = Math.min(1, (Math.hypot(px, py) / 95) + Math.abs(ry) / 30);
-        lanyardGlare.style.opacity = (mag * 0.65).toFixed(2);
-        lanyardGlare.style.background = `radial-gradient(circle at ${(50 + ry * 1.8 + px * 0.12).toFixed(1)}% ${(45 + rotXDeg * 1.5).toFixed(1)}%, rgba(255,255,255,0.6), transparent 62%)`;
+        lanyardGlare.style.opacity = (mag * 0.42).toFixed(2);
+        lanyardGlare.style.background = `radial-gradient(circle at ${(50 + ry * 1.8 + px * 0.12).toFixed(1)}% ${(45 + rotXDeg * 1.5).toFixed(1)}%, rgba(255,255,255,0.42), transparent 62%)`;
       }
       updateStrap(breeze);
       requestAnimationFrame(stepLanyard);
