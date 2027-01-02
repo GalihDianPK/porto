@@ -1816,8 +1816,8 @@ body.about-open #aboutPage {
 }
 
 .lanyard-strap-text {
-  fill: #f4f1ea;
-  font: 700 10.5px/1 'Inter Tight', 'Inter', system-ui, sans-serif;
+  fill: #2a2824;
+  font: 700 10px/1 'Inter Tight', 'Inter', system-ui, sans-serif;
   letter-spacing: .16em;
   pointer-events: none;
 }
@@ -1825,20 +1825,20 @@ body.about-open #aboutPage {
 .lc-ring {
   width: 34px;
   height: 20px;
-  border: 3.5px solid #c9ced6;
+  border: 3.5px solid #b4bac4;
   border-radius: 999px;
   background: transparent;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9), 0 2px 6px rgba(0, 0, 0, .35);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9), 0 2px 5px rgba(0, 0, 0, .16);
 }
 
 .lc-hook {
   width: 22px;
   height: 36px;
   margin-top: -4px;
-  border: 3.5px solid #b8bec8;
+  border: 3.5px solid #9da4b0;
   border-radius: 10px 10px 14px 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .52), rgba(140, 148, 160, .28));
-  box-shadow: 0 4px 8px rgba(0, 0, 0, .35);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(156, 163, 175, .22));
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .18);
 }
 
 .lanyard-card {
@@ -1846,12 +1846,12 @@ body.about-open #aboutPage {
   width: 300px;
   padding: 11px 11px 12px;
   border-radius: 20px;
-  background: linear-gradient(155deg, #272930 0%, #141518 45%, #0c0d10 100%);
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .95) 0%, rgba(244, 241, 234, .92) 55%, rgba(232, 227, 215, .9) 100%);
+  border: 1px solid rgba(20, 20, 20, .14);
   box-shadow:
-    0 26px 48px rgba(0, 0, 0, .34),
-    inset 0 1px 1px rgba(255, 255, 255, .22),
-    inset 0 -1px 2px rgba(0, 0, 0, .55);
+    0 24px 48px rgba(40, 30, 20, .16),
+    inset 0 1px 2px rgba(255, 255, 255, .95),
+    inset 0 -1px 2px rgba(20, 20, 20, .06);
   transform-style: preserve-3d;
   user-select: none;
   touch-action: none;
@@ -1879,16 +1879,16 @@ body.about-open #aboutPage {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #ede8dc;
-  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, .45);
+  background: rgba(20, 20, 20, .09);
+  border: 1px solid rgba(255, 255, 255, .75);
 }
 
 .lc-sleeve-holes span {
   width: 46px;
   height: 11px;
   border-radius: 999px;
-  background: #ede8dc;
-  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, .45);
+  background: rgba(20, 20, 20, .09);
+  border: 1px solid rgba(255, 255, 255, .75);
 }
 
 .lc-inner {
@@ -1930,13 +1930,12 @@ body.about-open #aboutPage {
 .lc-badge-dark {
   display: inline-block;
   padding: 4px 8px;
-  background: #141518;
+  background: #22364d;
   color: #f4f1ea;
   font: 700 9.5px/1 'Inter Tight', 'Inter', system-ui, sans-serif;
   letter-spacing: .1em;
   border-radius: 3px;
-  transform: rotate(-3deg);
-  box-shadow: 2px 2px 0 #d96b43;
+  box-shadow: 2px 2px 0 rgba(217, 107, 67, .65);
 }
 
 .lc-badge-accent {
@@ -1986,11 +1985,11 @@ body.about-open #aboutPage {
   left: 14px;
   right: 46px;
   top: 102px;
-  bottom: 84px;
+  bottom: 76px;
   border-radius: 4px;
   overflow: hidden;
-  border: 1.5px solid #141518;
-  box-shadow: 3px 3px 0 rgba(20, 20, 20, .14);
+  border: 1.5px solid rgba(20, 20, 20, .75);
+  box-shadow: 3px 3px 0 rgba(20, 20, 20, .1);
   z-index: 1;
 }
 
@@ -2004,7 +2003,7 @@ body.about-open #aboutPage {
   position: absolute;
   right: 11px;
   top: 104px;
-  bottom: 86px;
+  bottom: 78px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -2037,14 +2036,13 @@ body.about-open #aboutPage {
   position: absolute;
   left: 14px;
   right: 40px;
-  bottom: 92px;
+  bottom: 88px;
   z-index: 4;
-  transform: rotate(-2.4deg);
   background: #fdfbf5;
-  border: 1.75px solid #141518;
+  border: 1.5px solid rgba(20, 20, 20, .82);
   padding: 5px 10px;
   text-align: center;
-  box-shadow: 3px 3px 0 #141518;
+  box-shadow: 2.5px 2.5px 0 rgba(20, 20, 20, .75);
 }
 
 .lc-name-sticker span {
@@ -2059,12 +2057,12 @@ body.about-open #aboutPage {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 82px;
+  height: 76px;
   z-index: 5;
-  background: #141518;
-  color: #f4f1ea;
-  clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
-  padding: 20px 14px 12px;
+  background: #fbf9f3;
+  color: #141414;
+  border-top: 1.5px solid rgba(20, 20, 20, .2);
+  padding: 14px 14px 13px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -2080,7 +2078,7 @@ body.about-open #aboutPage {
 .lc-portfolio-word {
   font: 700 26px/.88 'Inter Tight', 'Inter', system-ui, sans-serif;
   letter-spacing: -.025em;
-  color: #f4f1ea;
+  color: #141414;
 }
 
 .lc-portfolio-sub {
@@ -2089,7 +2087,7 @@ body.about-open #aboutPage {
   gap: 5px;
   font: 600 7.2px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .09em;
-  color: rgba(244, 241, 234, .72);
+  color: rgba(20, 20, 20, .62);
   white-space: nowrap;
 }
 
@@ -2108,13 +2106,13 @@ body.about-open #aboutPage {
   gap: 2.5px;
   font: 600 7.2px/1.15 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .05em;
-  color: rgba(244, 241, 234, .82);
+  color: rgba(20, 20, 20, .74);
   text-align: right;
   white-space: nowrap;
 }
 
 .lc-footer-right .lc-loc {
-  color: rgba(217, 107, 67, .92);
+  color: #c25731;
   font-size: 6.8px;
   margin-top: 1px;
 }
